@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Super Fun Pit Stop Racers</title>
+  <meta name="description" content="How this little racing game is built, and what the project is for.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="index.html">🏎️ Pit Stop Racers</a>
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="how-to-play.html">How to Play</a>
+    <a class="nav-link" href="about.html" aria-current="page">About</a>
+    <a class="nav-link" href="game.html">Play</a>
+  </nav>
+
+  <main>
+    <section class="card">
+      <h1>About this project</h1>
+      <p class="tagline">
+        A small racing game, and an excuse to learn how a website is put together
+        and how GitHub keeps track of it.
+      </p>
+      <p>
+        The game started life as a single HTML file with the styling and the code
+        packed inside it. That works, but everything lives in one long scroll.
+        It has since been split into separate files — one for the page, one for the
+        look, and several small ones for the game logic — which is how most
+        websites are organised.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>How it's built</h2>
+      <p>No frameworks and no build step: just HTML, CSS and JavaScript that a browser runs directly.</p>
+      <ul class="control-list">
+        <li><span class="icon">📄</span><div><strong>HTML</strong> — the pages, and the buttons and scoreboard on the race screen.</div></li>
+        <li><span class="icon">🎨</span><div><strong>CSS</strong> — <code>site.css</code> for the website, <code>game.css</code> for the race screen.</div></li>
+        <li><span class="icon">⚙️</span><div><strong>JavaScript modules</strong> — small files for the track drawing, the sounds, the saved game, the pit garage and the race loop.</div></li>
+        <li><span class="icon">🖼️</span><div><strong>Canvas</strong> — the track and cars are drawn frame by frame; the cars are shapes, not pictures.</div></li>
+        <li><span class="icon">🔊</span><div><strong>Web Audio</strong> — every beep and honk is generated on the fly. There are no sound files.</div></li>
+        <li><span class="icon">💾</span><div><strong>localStorage</strong> — your progress is saved in your own browser and never leaves your device.</div></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>The code</h2>
+      <p>
+        Everything is public at
+        <a href="https://github.com/GaryLuck/pit-crew">github.com/GaryLuck/pit-crew</a>
+        — the README there explains how to run it on your own computer.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Made for fun · <a href="https://github.com/GaryLuck/pit-crew">Source code on GitHub</a>
+  </footer>
+
+</body>
+</html>
