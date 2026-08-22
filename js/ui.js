@@ -32,9 +32,14 @@ export function setOverlayVisible(id, visible) {
   el(id).style.display = visible ? 'flex' : 'none';
 }
 
-/** Swap the pause button between its "pause" and "resume" wording. */
+/**
+ * Swap the pause button between its "pause" and "resume" wording.
+ * The icon and the words are separate elements because narrow screens hide
+ * the words and keep only the icon.
+ */
 export function setPauseButtonLabel(paused) {
-  el('pause-btn').textContent = paused ? '▶️ Resume' : '⏸️ Pause & Save';
+  el('pause-icon').textContent = paused ? '▶️' : '⏸️';
+  el('pause-text').textContent = paused ? ' Resume' : ' Pause & Save';
 }
 
 /** Float a random celebratory emoji up from the element that was tapped. */

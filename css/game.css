@@ -19,7 +19,12 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* 100vh on iOS Safari means "the screen", ignoring the browser's own
+     toolbars — so the bottom of the page hides behind them. 100dvh tracks
+     the area you can actually see. The vh line stays first as a fallback
+     for older browsers that don't understand dvh. */
   height: 100vh;
+  height: 100dvh;
   touch-action: none;
 }
 
@@ -39,6 +44,7 @@ body {
   font-size: 22px;
   font-weight: bold;
   color: #37474F;
+  white-space: nowrap;
 }
 
 #exit-link {
@@ -76,6 +82,7 @@ body {
   position: relative;
   width: 100%;
   flex: 1;
+  min-height: 0;   /* lets the canvas shrink instead of overflowing */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -86,6 +93,13 @@ canvas {
   box-shadow: 0 8px 24px rgba(0,0,0,0.2);
   max-width: 95vw;
   max-height: 80vh;
+}
+
+/* On desktop the wrapper does nothing at all — `display: contents` makes the
+   browser act as if it weren't there, so the two clusters below keep their
+   original absolute positions. Phones turn it into a real bottom bar. */
+#controls-bar {
+  display: contents;
 }
 
 /* Control Panel in Bottom-Left Corner */
@@ -177,6 +191,11 @@ canvas {
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
+}
+
+/* "PIT" instead of "PIT STOP NOW!" — only used on very narrow screens. */
+.btn-label-short {
+  display: none;
 }
 
 /* Pause Screen Overlay */
@@ -361,4 +380,191 @@ canvas {
 @keyframes floatUp {
   0% { opacity: 1; transform: scale(0.6) translateY(0); }
   100% { opacity: 0; transform: scale(1.4) translateY(-80px); }
+}
+
+/* ==========================================================================
+   Phones and other small screens
+   --------------------------------------------------------------------------
+   On a desktop the controls float on top of the track in the corners, which
+   works because there is plenty of room. On a phone that same layout buries
+   the pedals under the pit button and pushes everything off the bottom of the
+   screen. Here the whole race screen becomes a simple vertical stack instead:
+   scoreboard, track, controls — each with its own space.
+   ========================================================================== */
+
+@media (max-width: 820px), (max-height: 560px) {
+
+  /* --- Scoreboard: icons and numbers only, no wrapping --- */
+  #header {
+    padding: 6px 8px;
+    gap: 4px;
+    justify-content: space-between;
+    border-bottom-width: 4px;
+  }
+  .header-stat {
+    font-size: 15px;
+  }
+  .stat-label,
+  #pause-btn .btn-label,
+  #exit-link .btn-label {
+    display: none;      /* "🏁 Lap: 3" becomes "🏁 3" */
+  }
+  #pause-btn,
+  #exit-link {
+    font-size: 15px;
+    padding: 6px 10px;
+    border-width: 2px;
+    box-shadow: 0 3px 0 #512DA8;
+  }
+  #exit-link {
+    box-shadow: none;
+  }
+
+  /* --- Stack the track and the controls instead of overlapping them --- */
+  #game-container {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+  }
+  canvas {
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    border-radius: 16px;
+  }
+
+  /* --- Controls become a real bar along the bottom --- */
+  #controls-bar {
+    display: flex;
+    width: 100%;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  #control-panel {
+    position: static;
+    align-items: center;
+    gap: 10px;
+  }
+  #pedals {
+    flex-direction: row;   /* side by side saves precious vertical space */
+    gap: 8px;
+  }
+  #steering-wheel {
+    width: 62px;
+    height: 62px;
+    font-size: 26px;
+    border-width: 3px;
+    box-shadow: 0 5px 0 #212121;
+  }
+  .pedal {
+    width: 52px;
+    height: 62px;
+    font-size: 22px;
+    border-width: 3px;
+  }
+  #gas-pedal  { box-shadow: 0 5px 0 #388E3C; }
+  #brake-pedal { box-shadow: 0 5px 0 #D32F2F; }
+
+  #pit-call-btn {
+    position: static;
+    font-size: 20px;
+    padding: 14px 20px;
+    border-width: 3px;
+    box-shadow: 0 5px 0 #D84315;
+    animation: none;   /* a bouncing button in a fixed row just jitters */
+    flex-shrink: 0;
+  }
+  .control-btn:active {
+    transform: translateY(4px);
+  }
+
+  /* --- Overlays need room to breathe too --- */
+  #pit-garage {
+    width: 94%;
+    padding: 16px 14px;
+    border-width: 5px;
+    border-radius: 24px;
+  }
+  #pit-garage h2 {
+    font-size: 22px;
+  }
+  #car-preview {
+    width: 150px;
+    height: 76px;
+    border-width: 4px;
+  }
+  .tools-grid {
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .pit-tool-btn {
+    font-size: 15px;
+    padding: 10px 8px;
+    gap: 6px;
+    border-width: 3px;
+  }
+  #go-race-btn {
+    font-size: 20px;
+    padding: 10px 24px;
+    border-width: 3px;
+  }
+  #pause-box {
+    padding: 20px 24px;
+    border-width: 5px;
+  }
+  #pause-box h2 {
+    font-size: 26px;
+  }
+  #resume-btn {
+    font-size: 20px;
+    padding: 10px 24px;
+  }
+}
+
+/* Very narrow phones in portrait: shorten the pit button so the bar still fits. */
+@media (max-width: 430px) {
+  #pit-call-btn .btn-label {
+    display: none;
+  }
+  #pit-call-btn .btn-label-short {
+    display: inline;
+  }
+  #pit-call-btn {
+    font-size: 19px;
+    padding: 14px 16px;
+  }
+}
+
+/* Landscape on a phone is wide but very short: put the controls beside the
+   track rather than under it, so the track keeps as much height as possible. */
+@media (max-height: 460px) and (orientation: landscape) {
+  #game-container {
+    flex-direction: row;
+    gap: 10px;
+  }
+  #controls-bar {
+    width: auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  #pedals {
+    flex-direction: column;
+  }
+  #pit-call-btn .btn-label {
+    display: none;
+  }
+  #pit-call-btn .btn-label-short {
+    display: inline;
+  }
+}
+
+/* People who prefer less motion shouldn't get a permanently bouncing button. */
+@media (prefers-reduced-motion: reduce) {
+  #pit-call-btn {
+    animation: none;
+  }
 }

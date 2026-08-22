@@ -28,6 +28,7 @@ body {
   font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
   line-height: 1.6;
   min-height: 100vh;
+  min-height: 100dvh;   /* see the note in game.css — iOS toolbars */
   display: flex;
   flex-direction: column;
 }
