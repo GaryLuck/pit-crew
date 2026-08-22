@@ -1,0 +1,364 @@
+/* ==========================================================================
+   game.css — styles for the race screen only (game.html)
+   Extracted from the original single-file version of the game.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #4CAF50;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+  touch-action: none;
+}
+
+/* Top Banner */
+#header {
+  background: #FFD54F;
+  width: 100%;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-bottom: 6px solid #FFA000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+.header-stat {
+  font-size: 22px;
+  font-weight: bold;
+  color: #37474F;
+}
+
+#exit-link {
+  font-size: 18px;
+  font-weight: bold;
+  color: #37474F;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 3px solid #FFA000;
+}
+#exit-link:hover {
+  background: #FFECB3;
+}
+
+#pause-btn {
+  background: #7E57C2;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 8px 16px;
+  border: 3px solid white;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #512DA8;
+  touch-action: manipulation;
+}
+#pause-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #512DA8;
+}
+
+/* Game Canvas Track */
+#game-container {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+canvas {
+  background: #81C784;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  max-width: 95vw;
+  max-height: 80vh;
+}
+
+/* Control Panel in Bottom-Left Corner */
+#control-panel {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+  z-index: 5;
+}
+
+.control-btn {
+  border: 5px solid white;
+  cursor: pointer;
+  box-shadow: 0 8px 0 rgba(0,0,0,0.3), 0 12px 20px rgba(0,0,0,0.3);
+  transition: transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 900;
+  touch-action: manipulation;
+}
+.control-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.3);
+}
+
+#steering-wheel {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #424242;
+  border-color: #212121;
+  font-size: 40px;
+  box-shadow: 0 8px 0 #212121, 0 12px 20px rgba(0,0,0,0.3);
+}
+
+#pedals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pedal {
+  width: 60px;
+  height: 90px;
+  border-radius: 10px;
+  font-size: 24px;
+}
+
+#gas-pedal {
+  background: #4CAF50;
+  border-color: #388E3C;
+  box-shadow: 0 8px 0 #388E3C, 0 12px 20px rgba(0,0,0,0.3);
+}
+#brake-pedal {
+  background: #F44336;
+  border-color: #D32F2F;
+  box-shadow: 0 8px 0 #D32F2F, 0 12px 20px rgba(0,0,0,0.3);
+}
+
+/* Call to Pit Stop Button */
+#pit-call-btn {
+  position: absolute;
+  bottom: 25px;
+  right: 35px;
+  background: #FF5722;
+  color: white;
+  font-size: 26px;
+  font-weight: 900;
+  padding: 16px 28px;
+  border: 5px solid white;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 0 #D84315, 0 12px 20px rgba(0,0,0,0.3);
+  transition: transform 0.1s;
+  animation: bounce 1.8s infinite;
+  z-index: 5;
+  touch-action: manipulation;
+}
+#pit-call-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #D84315;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Pause Screen Overlay */
+#pause-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(5px);
+  z-index: 120;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+#pause-box {
+  background: #FFF;
+  border: 8px solid #7E57C2;
+  border-radius: 30px;
+  padding: 30px 40px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+}
+#pause-box h2 {
+  font-size: 36px;
+  color: #512DA8;
+  margin: 0 0 10px 0;
+}
+#resume-btn {
+  background: #4CAF50;
+  color: white;
+  font-size: 26px;
+  font-weight: 900;
+  border: 5px solid white;
+  border-radius: 40px;
+  padding: 12px 36px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #2E7D32;
+  margin-top: 15px;
+  touch-action: manipulation;
+}
+#resume-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #2E7D32;
+}
+
+/* Pit Stop Modal Overlay */
+#pit-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+#pit-garage {
+  background: #FFF9C4;
+  border: 8px solid #FF9800;
+  border-radius: 36px;
+  width: 90%;
+  max-width: 820px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  position: relative;
+}
+#pit-garage h2 {
+  font-size: 34px;
+  margin: 0 0 10px 0;
+  color: #E65100;
+}
+
+#garage-stage {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 15px 0;
+}
+#car-preview {
+  width: 220px;
+  height: 110px;
+  position: relative;
+  border-radius: 20px;
+  background: #E53935;
+  border: 6px solid #B71C1C;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+.car-window {
+  width: 70px;
+  height: 45px;
+  background: #81D4FA;
+  border-radius: 12px;
+  border: 4px solid #0288D1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+}
+.car-tire-preview {
+  position: absolute;
+  width: 32px;
+  height: 16px;
+  background: #212121;
+  border-radius: 4px;
+  border: 2px solid #616161;
+}
+.tire-fl { top: -14px; left: 24px; }
+.tire-fr { bottom: -14px; left: 24px; }
+.tire-rl { top: -14px; right: 24px; }
+.tire-rr { bottom: -14px; right: 24px; }
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+.pit-tool-btn {
+  background: #FFFFFF;
+  border: 4px solid #42A5F5;
+  border-radius: 20px;
+  padding: 14px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #1565C0;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #1E88E5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.1s;
+  touch-action: manipulation;
+}
+.pit-tool-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #1E88E5;
+}
+.pit-tool-btn.done {
+  background: #C8E6C9;
+  border-color: #4CAF50;
+  color: #2E7D32;
+  box-shadow: 0 6px 0 #388E3C;
+}
+
+#go-race-btn {
+  background: #4CAF50;
+  color: white;
+  font-size: 28px;
+  font-weight: 900;
+  border: 5px solid white;
+  border-radius: 40px;
+  padding: 14px 40px;
+  cursor: pointer;
+  box-shadow: 0 8px 0 #2E7D32, 0 10px 20px rgba(0,0,0,0.2);
+  margin-top: 10px;
+  display: inline-block;
+  touch-action: manipulation;
+}
+#go-race-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 4px 0 #2E7D32;
+}
+
+.bubble-fx {
+  position: absolute;
+  pointer-events: none;
+  font-size: 32px;
+  animation: floatUp 0.8s forwards ease-out;
+}
+@keyframes floatUp {
+  0% { opacity: 1; transform: scale(0.6) translateY(0); }
+  100% { opacity: 0; transform: scale(1.4) translateY(-80px); }
+}

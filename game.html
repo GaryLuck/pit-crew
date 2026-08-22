@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Race! — Super Fun Pit Stop Racers</title>
+  <meta name="description" content="Drive, pit and paint your race car in Super Fun Pit Stop Racers.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+
+  <!-- Top Info -->
+  <div id="header">
+    <div class="header-stat">🏁 Lap: <span id="lap-counter">1</span></div>
+    <div class="header-stat">⛽ Gas: <span id="gas-display">100%</span></div>
+    <div class="header-stat">🛞 Tires: <span id="tire-display">Fresh</span></div>
+    <button id="pause-btn" type="button">⏸️ Pause &amp; Save</button>
+    <a id="exit-link" href="index.html">🏠 Home</a>
+  </div>
+
+  <!-- Race Track View -->
+  <div id="game-container">
+    <canvas id="trackCanvas" width="900" height="540"></canvas>
+
+    <!-- Control Panel -->
+    <div id="control-panel">
+      <button id="steering-wheel" class="control-btn" type="button" aria-label="Honk the horn">📢</button>
+      <div id="pedals">
+        <button id="gas-pedal" class="pedal control-btn" type="button" aria-label="Gas pedal">💨</button>
+        <button id="brake-pedal" class="pedal control-btn" type="button" aria-label="Brake pedal">🛑</button>
+      </div>
+    </div>
+
+    <button id="pit-call-btn" type="button">🔧 PIT STOP NOW!</button>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pause-overlay">
+    <div id="pause-box">
+      <h2>⏸️ GAME PAUSED</h2>
+      <p style="font-size: 18px; color: #555;">Game progress has been saved automatically!</p>
+      <button id="resume-btn" type="button">▶️ RESUME RACE</button>
+    </div>
+  </div>
+
+  <!-- Pit Stop Workshop Overlay -->
+  <div id="pit-overlay">
+    <div id="pit-garage">
+      <h2>🛠️ PIT CREW WORKSHOP 🛠️</h2>
+      <p style="font-size: 18px; margin: 0 0 12px 0; color: #555;">Tap everything to tune up your race car!</p>
+
+      <div id="garage-stage">
+        <div id="car-preview">
+          <div class="car-tire-preview tire-fl" id="prev-t1"></div>
+          <div class="car-tire-preview tire-fr" id="prev-t2"></div>
+          <div class="car-tire-preview tire-rl" id="prev-t3"></div>
+          <div class="car-tire-preview tire-rr" id="prev-t4"></div>
+          <div class="car-window" id="car-windshield">👀</div>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <button class="pit-tool-btn" id="btn-fuel" type="button" data-pit-action="fuel">
+          <span>⛽</span> Fill Up Gas Tank!
+        </button>
+        <button class="pit-tool-btn" id="btn-tire" type="button" data-pit-action="tire">
+          <span>🛞</span> Put On Mega Tires!
+        </button>
+        <button class="pit-tool-btn" id="btn-wash" type="button" data-pit-action="wash">
+          <span>🧼</span> Wash Windshield Clean!
+        </button>
+        <button class="pit-tool-btn" id="btn-color" type="button" data-pit-action="color">
+          <span>🎨</span> Paint Car New Color!
+        </button>
+      </div>
+
+      <button id="go-race-btn" type="button">🏎️ GO BACK TO RACE!</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
