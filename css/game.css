@@ -28,6 +28,13 @@ body {
   touch-action: none;
 }
 
+/* js/viewport.js measures the genuinely visible height and adds this class.
+   It's the most reliable of the three, so it comes last and wins — but only
+   once the measurement actually exists. */
+body.js-height {
+  height: var(--app-height);
+}
+
 /* Top Banner */
 #header {
   background: #FFD54F;
