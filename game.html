@@ -12,27 +12,29 @@
 
   <!-- Top Info -->
   <div id="header">
-    <div class="header-stat">🏁 Lap: <span id="lap-counter">1</span></div>
-    <div class="header-stat">⛽ Gas: <span id="gas-display">100%</span></div>
-    <div class="header-stat">🛞 Tires: <span id="tire-display">Fresh</span></div>
-    <button id="pause-btn" type="button">⏸️ Pause &amp; Save</button>
-    <a id="exit-link" href="index.html">🏠 Home</a>
+    <div class="header-stat">🏁<span class="stat-label"> Lap:</span> <span id="lap-counter">1</span></div>
+    <div class="header-stat">⛽<span class="stat-label"> Gas:</span> <span id="gas-display">100%</span></div>
+    <div class="header-stat">🛞<span class="stat-label"> Tires:</span> <span id="tire-display">Fresh</span></div>
+    <button id="pause-btn" type="button"><span id="pause-icon">⏸️</span><span class="btn-label" id="pause-text"> Pause &amp; Save</span></button>
+    <a id="exit-link" href="index.html">🏠<span class="btn-label"> Home</span></a>
   </div>
 
   <!-- Race Track View -->
   <div id="game-container">
     <canvas id="trackCanvas" width="900" height="540"></canvas>
 
-    <!-- Control Panel -->
-    <div id="control-panel">
-      <button id="steering-wheel" class="control-btn" type="button" aria-label="Honk the horn">📢</button>
-      <div id="pedals">
-        <button id="gas-pedal" class="pedal control-btn" type="button" aria-label="Gas pedal">💨</button>
-        <button id="brake-pedal" class="pedal control-btn" type="button" aria-label="Brake pedal">🛑</button>
+    <!-- Controls: absolutely positioned on desktop, a bottom bar on phones -->
+    <div id="controls-bar">
+      <div id="control-panel">
+        <button id="steering-wheel" class="control-btn" type="button" aria-label="Honk the horn">📢</button>
+        <div id="pedals">
+          <button id="gas-pedal" class="pedal control-btn" type="button" aria-label="Gas pedal">💨</button>
+          <button id="brake-pedal" class="pedal control-btn" type="button" aria-label="Brake pedal">🛑</button>
+        </div>
       </div>
-    </div>
 
-    <button id="pit-call-btn" type="button">🔧 PIT STOP NOW!</button>
+      <button id="pit-call-btn" type="button">🔧<span class="btn-label"> PIT STOP NOW!</span><span class="btn-label-short"> PIT</span></button>
+    </div>
   </div>
 
   <!-- Pause Overlay -->
