@@ -1,0 +1,12 @@
+{
+  // VS Code suggests these the first time someone opens this folder.
+  // Nothing is installed automatically — it's only a prompt.
+  "recommendations": [
+    // Serves the site at http://127.0.0.1:5500 and reloads it when you save.
+    // Right-click index.html -> "Open with Live Server".
+    "ritwickdey.LiveServer",
+
+    // Review and merge pull requests without leaving the editor.
+    "github.vscode-pull-request-github"
+  ]
+}
