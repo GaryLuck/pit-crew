@@ -45,19 +45,28 @@ change what the paint tool does? That's `pit.js`.
 
 The pages load JavaScript modules, and browsers refuse to load those from a
 plain `file://` path for security reasons — so opening `index.html` by
-double-clicking it will show a blank race screen. Start a tiny local web
-server instead:
+double-clicking it will show a blank race screen. It needs to be served over
+`http://` instead. There is nothing to build and nothing to install first.
+
+### In VS Code
+
+Open this folder, accept the prompt to install the recommended **Live Server**
+extension, then right-click `index.html` and choose **Open with Live Server**.
+The site opens at <http://127.0.0.1:5500> and reloads every time you save a
+file. The port and a few whitespace settings are checked in under `.vscode/`.
+
+### From a terminal
 
 ```bash
 # from inside this folder
 python3 -m http.server 8000
 ```
 
-Then open **http://localhost:8000** in your browser. Press `Ctrl+C` in the
-terminal to stop the server when you're done.
+Then open **http://localhost:8000**. Press `Ctrl+C` to stop the server.
+`npx serve` does the same job if you have Node installed.
 
-Any small static server works — `npx serve`, VS Code's Live Server extension,
-and so on. Nothing needs to be installed or built.
+Either way, the game's saved progress is stored per address, so your local
+laps are kept separately from the ones on the published site.
 
 ## Publishing it with GitHub Pages
 

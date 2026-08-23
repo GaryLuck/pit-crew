@@ -1,0 +1,14 @@
+{
+  // ---- Live Server ----
+  // Serve from the top of the project so that /css and /js resolve the same
+  // way they do on GitHub Pages.
+  "liveServer.settings.root": "/",
+  "liveServer.settings.port": 5500,
+
+  // ---- Keeps diffs honest ----
+  // Without these, an editor can quietly restyle whitespace across a file and
+  // bury a one-line change in a hundred lines of noise.
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true
+}
